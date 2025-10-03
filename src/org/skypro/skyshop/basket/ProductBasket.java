@@ -1,43 +1,34 @@
 package org.skypro.skyshop.basket;
 
-import org.skypro.skyshop.product.DiscountedProduct;
-import org.skypro.skyshop.product.FixPriceProduct;
 import org.skypro.skyshop.product.Product;
 import org.skypro.skyshop.product.SimpleProduct;
 
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
+
 public class ProductBasket {
-    private final Product[] products;
-    private int costProduct;
+    private final List<Product> products;
 
     public ProductBasket() {
-        this.products = new Product[5];
-        this.costProduct = 0;
-    }
-
-    public void addProduct(Product product) {
-        if (costProduct < products.length) {
-            products[costProduct] = product;
-            costProduct++;
-        } else {
-            System.out.println("Невозможно добавить продукт");
-        }
+        this.products = new ArrayList<>();
     }
 
     public int getTotalCost() {
         int totalCost = 0;
-        for (int i = 0; i < costProduct; i++) {
-            totalCost += products[i].getCostProduct();
+        for (Product product : products) {
+            totalCost += product.getCostProduct();
         }
         return totalCost;
     }
 
     public void printBasketContents() {
         int specialCount = 0;
-        if (costProduct == 0) {
+        if (products.isEmpty()) {
             System.out.println("В корзине пусто");
         } else {
-            for (int i = 0; i < costProduct; i++) {
-                if (products[i].isSpecial()) {
+            for (Product product : products) {
+                if (product.isSpecial()) {
                     specialCount++;
                 }
             }
@@ -46,25 +37,16 @@ public class ProductBasket {
         }
     }
 
-    public static void main(String[] args) {
-        ProductBasket basket = new ProductBasket();
-
-        SimpleProduct apple = new SimpleProduct("Яблоки", 45);
-        SimpleProduct meat = new SimpleProduct("Мясо", 150);
-        DiscountedProduct milk = new DiscountedProduct("Молоко", 10, 115);
-        DiscountedProduct egg = new DiscountedProduct("Яйцо", 15, 54);
-        FixPriceProduct chocolate = new FixPriceProduct("Шоколад");
-
-        basket.addProduct(apple);
-        basket.addProduct(meat);
-        basket.addProduct(milk);
-        basket.addProduct(egg);
-        basket.addProduct(chocolate);
-
-        basket.printBasketContents();
-    }
-
-    public int printContents() {
-        return 0;
+    public List<Product> removeProductsByName(String name) {
+        List<Product> removeProducts = new ArrayList<>();
+        Iterator<Product> iterator = products.iterator();
+        while (iterator.hasNext()) {
+            Product product = iterator.next();
+            if (product.getName().equals(name)) {
+                removeProducts.add(product);
+                iterator.remove();
+            }
+        }
+        return removeProducts;
     }
 }
